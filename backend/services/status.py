@@ -18,6 +18,7 @@ def model_status() -> dict:
     image_ckpt = TRAINED_MODELS / "efficientnet_b0_onion.pt"
     rf_ckpt = TRAINED_MODELS / "quality_risk_rf.joblib"
     sarimax = list(TRAINED_MODELS.glob("sarimax_*.joblib"))
+    sarimax_ready = bool(sarimax) or (REPORTS / "sarimax_forecasts.json").exists()
     return {
         "efficientnet_b0": {
             "status": "trained" if image_ckpt.exists() else "not_trained",
@@ -39,8 +40,10 @@ def model_status() -> dict:
         "xgboost_shelf_life": SHELF_STATUS,
         "lstm_weight_loss": LSTM_STATUS,
         "sarimax_prices": {
-            "status": "trained" if sarimax else "not_trained",
-            "checkpoints": [str(p.relative_to(ROOT)) for p in sarimax],
+            "status": "trained" if sarimax_ready else "not_trained",
+            "checkpoints": [str(p.relative_to(ROOT)) for p in sarimax]
+            if sarimax
+            else (["reports/sarimax_forecasts.json"] if sarimax_ready else []),
             "metrics": _read_json(REPORTS / "price_forecast_metrics.json"),
         },
         "economic_optimizer": {"status": "available", "data_dependent_spoilage": False},

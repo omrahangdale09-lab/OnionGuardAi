@@ -29,7 +29,8 @@ const NAV = [
 ];
 
 export default function Shell({ children }: { children: React.ReactNode }) {
-  const path = usePathname();
+  const path = usePathname() || "/";
+  const normalizedPath = path === "/" ? "/" : path.replace(/\/+$/, "");
   return (
     <div className="min-h-screen flex">
       <aside className="hidden md:flex w-72 flex-col bg-forest-950 text-white">
@@ -49,7 +50,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
         </div>
         <nav className="flex-1 p-3 space-y-1">
           {NAV.map((item) => {
-            const active = path === item.href;
+            const active = normalizedPath === item.href;
             const Icon = item.icon;
             return (
               <Link
@@ -79,7 +80,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
                 key={item.href}
                 href={item.href}
                 className={`px-3 py-1.5 rounded-full text-xs ${
-                  path === item.href ? "bg-forest-800 text-white" : "bg-cream text-forest-800"
+                  normalizedPath === item.href ? "bg-forest-800 text-white" : "bg-cream text-forest-800"
                 }`}
               >
                 {item.label}

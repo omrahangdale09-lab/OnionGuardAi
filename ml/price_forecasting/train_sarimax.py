@@ -43,7 +43,7 @@ def fit_market(df: pd.DataFrame, market: str) -> dict:
     y = daily["modal_price"].interpolate(limit_direction="both")
     y = y.dropna()
     if len(y) < 80:
-        return {"market": market, "status": "insufficient_data", "n_observed": int(observed["modal_price"].notna().sum())}
+        return {"market": market, "status": "insufficient_data", "n_observed": int(observed["modal_price"].notna().sum())}, {}
 
     test_h = 30
     train, test = y.iloc[:-test_h], y.iloc[-test_h:]
@@ -93,6 +93,47 @@ def fit_market(df: pd.DataFrame, market: str) -> dict:
     }
     out = TRAINED_MODELS / f"sarimax_{market.lower()}.joblib"
     joblib.dump(artifact, out)
+
+    last_obs_price = float(observed.dropna(subset=["modal_price"])["modal_price"].iloc[-1])
+    last_date = pd.to_datetime(artifact["last_observed_date"])
+    precomputed = {}
+    for horizon in HORIZONS:
+        exog_future = None
+        if exog_cols:
+            last_exog = exog_full.iloc[-1]
+            exog_future = pd.DataFrame([last_exog.values] * horizon, columns=exog_full.columns)
+        fc_h = full_fitted.get_forecast(steps=horizon, exog=exog_future)
+        mean_h = np.asarray(fc_h.predicted_mean)
+        conf_h = fc_h.conf_int(alpha=0.2)
+        dates_h = pd.date_range(last_date + pd.Timedelta(days=1), periods=horizon, freq="D")
+        points = [
+            {
+                "date": str(dt.date()),
+                "modal_price": float(mean_h[i]),
+                "lower": float(conf_h.iloc[i, 0]),
+                "upper": float(conf_h.iloc[i, 1]),
+                "kind": "forecast",
+            }
+            for i, dt in enumerate(dates_h)
+        ]
+        first_fc = points[0]["modal_price"] if points else None
+        trend = "stable"
+        if last_obs_price and first_fc:
+            change = (first_fc - last_obs_price) / last_obs_price
+            if change > 0.03:
+                trend = "rising"
+            elif change < -0.03:
+                trend = "falling"
+        precomputed[str(horizon)] = {
+            "available": True,
+            "market": market,
+            "horizon_days": horizon,
+            "last_observed_date": artifact["last_observed_date"],
+            "forecast": points,
+            "trend": trend,
+            "interval": "80% SARIMAX confidence interval",
+        }
+
     return {
         "market": market,
         "status": "trained",
@@ -104,15 +145,19 @@ def fit_market(df: pd.DataFrame, market: str) -> dict:
         "better_than_naive_mae": sarimax_m["mae"] < naive_m["mae"],
         "checkpoint": str(out.relative_to(ROOT)),
         "training_note": "Missing calendar days were linearly interpolated only to fit SARIMAX. Reported historical prices remain observed values.",
-    }
+    }, precomputed
 
 
 def main():
     df = pd.read_csv(MANIFESTS / "mandi_prices_clean.csv")
     reports = []
+    forecasts_cache = {}
     for market in sorted(df["market"].unique()):
         print("fitting", market)
-        reports.append(fit_market(df, market))
+        rep, pre = fit_market(df, market)
+        reports.append(rep)
+        if pre:
+            forecasts_cache[market.lower()] = pre
     payload = {
         "model": "SARIMAX",
         "horizons_supported": list(HORIZONS),
@@ -120,6 +165,7 @@ def main():
         "baseline": "Naive persistence (last observed/training value repeated)",
     }
     (REPORTS / "price_forecast_metrics.json").write_text(json.dumps(payload, indent=2, default=str), encoding="utf-8")
+    (REPORTS / "sarimax_forecasts.json").write_text(json.dumps(forecasts_cache, indent=2), encoding="utf-8")
     print(json.dumps(payload, indent=2, default=str))
 
 

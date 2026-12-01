@@ -64,7 +64,7 @@ export default function PredictorPage() {
     } catch (e: any) {
       setError(
         e.message?.includes("Failed to fetch")
-          ? "Cannot connect to backend server. Make sure FastAPI is running at http://127.0.0.1:8000"
+          ? "Cannot connect to backend server. Ensure the FastAPI service is running and reachable."
           : e.message || "Prediction failed"
       );
     } finally {

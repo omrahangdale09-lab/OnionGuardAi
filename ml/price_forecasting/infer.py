@@ -1,17 +1,19 @@
 from __future__ import annotations
 
+import copy
+import gc
+import json
 from functools import lru_cache
 
 import joblib
 import numpy as np
 import pandas as pd
 
-from ml.paths import MANIFESTS, TRAINED_MODELS
+from ml.paths import MANIFESTS, REPORTS, TRAINED_MODELS
 
 HORIZONS = {7, 14, 30}
 
 
-@lru_cache(maxsize=8)
 def load_market_model(market: str):
     path = TRAINED_MODELS / f"sarimax_{market.lower()}.joblib"
     if not path.exists():
@@ -19,11 +21,16 @@ def load_market_model(market: str):
     return joblib.load(path)
 
 
-def load_prices() -> pd.DataFrame:
+@lru_cache(maxsize=1)
+def _load_prices_cached() -> pd.DataFrame:
     path = MANIFESTS / "mandi_prices_clean.csv"
     df = pd.read_csv(path)
     df["date"] = pd.to_datetime(df["date"])
     return df.sort_values(["market", "date"])
+
+
+def load_prices() -> pd.DataFrame:
+    return _load_prices_cached().copy()
 
 
 def latest_snapshot(market: str | None = None) -> dict:
@@ -67,12 +74,27 @@ def historical(market: str, start: str | None = None, end: str | None = None) ->
     return records
 
 
-def forecast_market(market: str, horizon: int = 14) -> dict:
-    if horizon not in HORIZONS:
-        raise ValueError("horizon must be 7, 14 or 30")
-    artifact = load_market_model(market)
+@lru_cache(maxsize=1)
+def _load_precomputed_forecasts() -> dict:
+    path = REPORTS / "sarimax_forecasts.json"
+    if not path.exists():
+        return {}
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+@lru_cache(maxsize=16)
+def _forecast_market_cached(market_key: str, horizon: int) -> dict:
+    pre = _load_precomputed_forecasts()
+    cached = pre.get(market_key, {}).get(str(horizon))
+    if cached:
+        return cached
+
+    artifact = load_market_model(market_key)
     if artifact is None:
-        return {"available": False, "reason": f"No trained SARIMAX artifact for {market}."}
+        return {"available": False, "reason": f"No trained SARIMAX artifact for {market_key}."}
 
     result = artifact["result"]
     last_date = pd.to_datetime(artifact["last_observed_date"])
@@ -98,7 +120,13 @@ def forecast_market(market: str, horizon: int = 14) -> dict:
                 "kind": "forecast",
             }
         )
-    hist = historical(market)
+    market_name = artifact["market"]
+    last_observed_date = artifact["last_observed_date"]
+    # Release ~82 MB statsmodels artifact immediately to keep RAM low on Render
+    del artifact, result, fc
+    gc.collect()
+
+    hist = historical(market_name)
     last_obs = hist[-1]["modal_price"] if hist else None
     first_fc = points[0]["modal_price"] if points else None
     trend = "stable"
@@ -110,10 +138,16 @@ def forecast_market(market: str, horizon: int = 14) -> dict:
             trend = "falling"
     return {
         "available": True,
-        "market": artifact["market"],
+        "market": market_name,
         "horizon_days": horizon,
-        "last_observed_date": artifact["last_observed_date"],
+        "last_observed_date": last_observed_date,
         "forecast": points,
         "trend": trend,
         "interval": "80% SARIMAX confidence interval",
     }
+
+
+def forecast_market(market: str, horizon: int = 14) -> dict:
+    if horizon not in HORIZONS:
+        raise ValueError("horizon must be 7, 14 or 30")
+    return copy.deepcopy(_forecast_market_cached(market.strip().lower(), horizon))

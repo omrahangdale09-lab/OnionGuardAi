@@ -1,37 +1,37 @@
-.venv/
-__pycache__/
-*.pyc
-.DS_Store
-frontend/node_modules/
-frontend/.next/
-backend/database/*.sqlite
-datasets/onion_images/
-datasets/samples/
-*.pt
-.ipynb_checkpoints/
-
-datasets/
-trained_models/
-*.pkl
-*.pt
-*.pth
-*.h5
-.env
-
-# Virtual environment
+# Virtual environment & Python cache
 .venv/
 venv/
 __pycache__/
 *.pyc
+.ipynb_checkpoints/
 
-# Large / generated files
-datasets/
-trained_models/
+# Frontend build artifacts
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# Local SQLite database
+backend/database/*.sqlite
+
+# Large raw datasets & image archives (not needed on Render runtime)
+datasets/*
+!datasets/mandi_prices/
+!datasets/manifests/
+datasets/manifests/*
+!datasets/manifests/mandi_prices_clean.csv
+
+# Keep trained inference checkpoints, exclude regenerable 80MB+ SARIMAX files
+trained_models/*
+!trained_models/efficientnet_b0_onion.pt
+!trained_models/quality_risk_rf.joblib
+!trained_models/defect_rf_bulbs.joblib
+
+*.pkl
+*.pth
+*.h5
 *.zip
 *.xlsx
 
 # System / env files
 .env
 .DS_Store
-.ipynb_checkpoints/
-node_modules/
