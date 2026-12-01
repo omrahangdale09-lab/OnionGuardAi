@@ -1,0 +1,37 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+frontend/node_modules/
+frontend/.next/
+backend/database/*.sqlite
+datasets/onion_images/
+datasets/samples/
+*.pt
+.ipynb_checkpoints/
+
+datasets/
+trained_models/
+*.pkl
+*.pt
+*.pth
+*.h5
+.env
+
+# Virtual environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Large / generated files
+datasets/
+trained_models/
+*.zip
+*.xlsx
+
+# System / env files
+.env
+.DS_Store
+.ipynb_checkpoints/
+node_modules/

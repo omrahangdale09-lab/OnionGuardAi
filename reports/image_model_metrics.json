@@ -1,0 +1,161 @@
+{
+  "model": "EfficientNet-B0",
+  "status": "trained",
+  "device": "mps",
+  "train_images_used": 1800,
+  "val_images_used": 1800,
+  "test_images_used": 1800,
+  "max_per_class": 300,
+  "best_val_acc": 0.9161111111111111,
+  "test_classification_report": {
+    "bulb_healthy_red": {
+      "precision": 0.9731543624161074,
+      "recall": 0.9666666666666667,
+      "f1-score": 0.9698996655518395,
+      "support": 300.0
+    },
+    "bulb_healthy_white": {
+      "precision": 0.9635036496350365,
+      "recall": 0.88,
+      "f1-score": 0.9198606271777003,
+      "support": 300.0
+    },
+    "bulb_unhealthy_red": {
+      "precision": 0.9696969696969697,
+      "recall": 0.96,
+      "f1-score": 0.964824120603015,
+      "support": 300.0
+    },
+    "bulb_unhealthy_white": {
+      "precision": 0.8757396449704142,
+      "recall": 0.9866666666666667,
+      "f1-score": 0.9278996865203761,
+      "support": 300.0
+    },
+    "leaf_healthy": {
+      "precision": 0.7946428571428571,
+      "recall": 0.89,
+      "f1-score": 0.839622641509434,
+      "support": 300.0
+    },
+    "leaf_unhealthy": {
+      "precision": 0.8910505836575876,
+      "recall": 0.7633333333333333,
+      "f1-score": 0.822262118491921,
+      "support": 300.0
+    },
+    "accuracy": 0.9077777777777778,
+    "macro avg": {
+      "precision": 0.9112980112531622,
+      "recall": 0.9077777777777779,
+      "f1-score": 0.9073948099757144,
+      "support": 1800.0
+    },
+    "weighted avg": {
+      "precision": 0.9112980112531622,
+      "recall": 0.9077777777777778,
+      "f1-score": 0.9073948099757143,
+      "support": 1800.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      290,
+      0,
+      7,
+      1,
+      2,
+      0
+    ],
+    [
+      2,
+      264,
+      0,
+      33,
+      1,
+      0
+    ],
+    [
+      3,
+      0,
+      288,
+      6,
+      2,
+      1
+    ],
+    [
+      0,
+      2,
+      2,
+      296,
+      0,
+      0
+    ],
+    [
+      0,
+      4,
+      0,
+      2,
+      267,
+      27
+    ],
+    [
+      3,
+      4,
+      0,
+      0,
+      64,
+      229
+    ]
+  ],
+  "class_names": [
+    "bulb_healthy_red",
+    "bulb_healthy_white",
+    "bulb_unhealthy_red",
+    "bulb_unhealthy_white",
+    "leaf_healthy",
+    "leaf_unhealthy"
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.7543921902444628,
+      "train_acc": 0.8377777777777777,
+      "val_loss": 0.5053943343957266,
+      "val_acc": 0.8772222222222222
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.08005768470466137,
+      "train_acc": 0.9822222222222222,
+      "val_loss": 0.2571592033944196,
+      "val_acc": 0.9105555555555556
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.020551966511540943,
+      "train_acc": 0.9955555555555555,
+      "val_loss": 0.24691689702423497,
+      "val_acc": 0.9027777777777778
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.019476323226052854,
+      "train_acc": 0.995,
+      "val_loss": 0.2322544006827391,
+      "val_acc": 0.9161111111111111
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.015569868835931023,
+      "train_acc": 0.9961111111111111,
+      "val_loss": 0.3072237567575131,
+      "val_acc": 0.88
+    }
+  ],
+  "checkpoint": "trained_models/efficientnet_b0_onion.pt",
+  "notes": [
+    "Metrics below are from the held-out test split of the images actually used in this run.",
+    "Visual unhealthy labels are folder-derived and do not prove internal defects."
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "model": "RandomForestClassifier",
+  "status": "trained",
+  "features": [
+    "mean_r",
+    "mean_g",
+    "mean_b",
+    "std_r",
+    "std_g",
+    "std_b",
+    "redness",
+    "brightness"
+  ],
+  "train_counts": {
+    "unhealthy": 400,
+    "healthy": 400
+  },
+  "test_counts": {
+    "unhealthy": 200,
+    "healthy": 200
+  },
+  "classification_report": {
+    "healthy": {
+      "precision": 0.8877005347593583,
+      "recall": 0.83,
+      "f1-score": 0.8578811369509044,
+      "support": 200.0
+    },
+    "unhealthy": {
+      "precision": 0.8403755868544601,
+      "recall": 0.895,
+      "f1-score": 0.8668280871670703,
+      "support": 200.0
+    },
+    "accuracy": 0.8625,
+    "macro avg": {
+      "precision": 0.8640380608069091,
+      "recall": 0.8625,
+      "f1-score": 0.8623546120589873,
+      "support": 400.0
+    },
+    "weighted avg": {
+      "precision": 0.8640380608069091,
+      "recall": 0.8625,
+      "f1-score": 0.8623546120589873,
+      "support": 400.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      166,
+      34
+    ],
+    [
+      21,
+      179
+    ]
+  ],
+  "feature_importance": {
+    "mean_r": 0.09988507498589208,
+    "mean_g": 0.10618296620679148,
+    "mean_b": 0.19180562558902972,
+    "std_r": 0.11859395705443125,
+    "std_g": 0.08432366048511644,
+    "std_b": 0.07748423743719218,
+    "redness": 0.22319554415142573,
+    "brightness": 0.09852893409012117
+  },
+  "checkpoint": "trained_models/quality_risk_rf.joblib",
+  "notes": [
+    "Labels are folder-derived healthy vs unhealthy.",
+    "Features are colour/brightness statistics computed from the image pixels.",
+    "This is a visual quality-risk model, not a storage-condition model."
+  ]
+}

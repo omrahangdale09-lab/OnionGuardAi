@@ -1,0 +1,11 @@
+{
+  "group_by": "onion_id (image stem)",
+  "note": "Each filename is unique in this dataset, so grouping equals per-image splits. Stratified by class_name.",
+  "n_groups": 16300,
+  "multi_class_groups": 0,
+  "counts": {
+    "train": 11409,
+    "val": 2445,
+    "test": 2446
+  }
+}

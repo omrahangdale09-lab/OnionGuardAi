@@ -1,0 +1,200 @@
+{
+  "generated_at": "2026-11-12T19:25:09.408876Z",
+  "project": "OnionGuard AI",
+  "software_only": true,
+  "images": {
+    "source": "/Users/om/Documents/ai:ml project/onionguard-ai/datasets/onion_images",
+    "total_images": 16300,
+    "unlabeled": 0,
+    "corrupted_count": 0,
+    "corrupted_examples": [],
+    "duplicate_groups": 28,
+    "duplicate_file_count": 57,
+    "class_counts": {
+      "bulb_unhealthy_white": 2020,
+      "bulb_unhealthy_red": 2020,
+      "bulb_healthy_white": 4110,
+      "bulb_healthy_red": 4110,
+      "leaf_unhealthy": 2020,
+      "leaf_healthy": 2020
+    },
+    "health_counts": {
+      "unhealthy": 6060,
+      "healthy": 10240
+    },
+    "color_counts": {
+      "white": 6130,
+      "red": 6130,
+      "None": 4040
+    },
+    "part_counts": {
+      "bulb": 12260,
+      "leaf": 4040
+    },
+    "composition_counts": {
+      "multiple": 6260,
+      "single": 10040
+    },
+    "image_size_min": [
+      576,
+      768
+    ],
+    "image_size_max": [
+      1024,
+      768
+    ],
+    "unique_resolutions": 2,
+    "manifest": "datasets/manifests/image_manifest.csv",
+    "defective_bulb_count": 4040,
+    "notes": [
+      "Folder structure provides part (leaf/bulb), health, colour (bulbs only) and composition.",
+      "No bounding-box or pixel-level defect annotations were found.",
+      "Second workspace archive 'image datasetet red & white onions1' is a truncated zip and was not used.",
+      "Visual unhealthy labels are not proof of internal defects.",
+      "All Metadata.xlsx contains camera EXIF fields, not quality or storage labels."
+    ]
+  },
+  "prices": {
+    "source": "/Users/om/Documents/ai:ml project/onionguard-ai/datasets/mandi_prices",
+    "files": [
+      "onion_price_dataset_ahmedabad.csv",
+      "onion_price_dataset_hyderabad.csv",
+      "onion_price_dataset_mumbai.csv"
+    ],
+    "markets": [
+      {
+        "source_file": "onion_price_dataset_ahmedabad.csv",
+        "market": "Ahmedabad",
+        "state": "Gujarat",
+        "district": "Ahmedabad",
+        "columns": [
+          "Month",
+          "Min.Price",
+          "Max.Price",
+          "Model.Price",
+          "Retail.Price",
+          "ArrivalQty"
+        ],
+        "raw_rows": 1492,
+        "valid_modal_rows": 776,
+        "missing_counts": {
+          "Min.Price": 716,
+          "Max.Price": 716,
+          "Model.Price": 716,
+          "Retail.Price": 716,
+          "ArrivalQty": 716
+        },
+        "date_min": "2020-01-02",
+        "date_max": "2024-01-08",
+        "modal_min": 650.0,
+        "modal_max": 5250.0,
+        "modal_mean": 1786.5914948453608
+      },
+      {
+        "source_file": "onion_price_dataset_hyderabad.csv",
+        "market": "Hyderabad",
+        "state": "Telangana",
+        "district": "Hyderabad",
+        "columns": [
+          "Month",
+          "Min.Price",
+          "Max.Price",
+          "Model.Price",
+          "Retail.Price",
+          "ArrivalQty"
+        ],
+        "raw_rows": 1492,
+        "valid_modal_rows": 1123,
+        "missing_counts": {
+          "Min.Price": 369,
+          "Max.Price": 369,
+          "Model.Price": 369,
+          "Retail.Price": 369,
+          "ArrivalQty": 369
+        },
+        "date_min": "2020-01-01",
+        "date_max": "2024-01-31",
+        "modal_min": 500.0,
+        "modal_max": 7600.0,
+        "modal_mean": 1701.420302760463
+      },
+      {
+        "source_file": "onion_price_dataset_mumbai.csv",
+        "market": "Mumbai",
+        "state": "Maharashtra",
+        "district": "Mumbai",
+        "columns": [
+          "Month",
+          "Min.Price",
+          "Max.Price",
+          "Model.Price",
+          "Retail.Price",
+          "ArrivalQty"
+        ],
+        "raw_rows": 1492,
+        "valid_modal_rows": 1072,
+        "missing_counts": {
+          "Min.Price": 420,
+          "Max.Price": 420,
+          "Model.Price": 420,
+          "Retail.Price": 420,
+          "ArrivalQty": 420
+        },
+        "date_min": "2020-01-01",
+        "date_max": "2024-01-31",
+        "modal_min": 750.0,
+        "modal_max": 7000.0,
+        "modal_mean": 1939.7621268656717
+      }
+    ],
+    "valid_combined_rows": 2971,
+    "cleaned_csv": "datasets/manifests/mandi_prices_clean.csv",
+    "missing_schema_fields": {
+      "state": "Not present in CSV; inferred from filename only.",
+      "district": "Not present in CSV; inferred from filename only.",
+      "commodity": "Not present as a column; files are named onion_price_dataset_*.csv.",
+      "variety": "Not present.",
+      "market": "Not present as a column; inferred from filename."
+    },
+    "price_unit_assumption": "Values match typical Agmarknet onion quotations in INR per quintal; the files do not contain an explicit unit column.",
+    "notes": [
+      "Column 'Month' stores calendar dates, not months.",
+      "Column 'Model.Price' is treated as modal price.",
+      "Empty price cells were dropped; they were not imputed.",
+      "No variety field is available."
+    ]
+  },
+  "metadata": {
+    "path": "datasets/raw/All Metadata.xlsx",
+    "present": true,
+    "observed_fields": [
+      "file_path",
+      "width",
+      "height",
+      "dimensions",
+      "vertical_resolution",
+      "bit_depth",
+      "color_representation",
+      "camera_maker",
+      "camera_model",
+      "exposure_time",
+      "iso_speed",
+      "flash_mode"
+    ],
+    "quality_or_storage_labels": false,
+    "notes": [
+      "Metadata workbook is camera/EXIF information for image files.",
+      "It does not contain shelf-life, weight-loss, temperature or humidity series."
+    ]
+  },
+  "storage_series_available": false,
+  "shelf_life_labels_available": false,
+  "sample_images": {
+    "bulb_unhealthy_white": "datasets/samples/bulb_unhealthy_white.jpg",
+    "bulb_unhealthy_red": "datasets/samples/bulb_unhealthy_red.jpg",
+    "bulb_healthy_white": "datasets/samples/bulb_healthy_white.jpg",
+    "bulb_healthy_red": "datasets/samples/bulb_healthy_red.jpg",
+    "leaf_unhealthy": "datasets/samples/leaf_unhealthy.jpg",
+    "leaf_healthy": "datasets/samples/leaf_healthy.jpg"
+  }
+}

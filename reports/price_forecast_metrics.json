@@ -1,0 +1,83 @@
+{
+  "model": "SARIMAX",
+  "horizons_supported": [
+    7,
+    14,
+    30
+  ],
+  "markets": [
+    {
+      "market": "Ahmedabad",
+      "status": "trained",
+      "n_observed": 776,
+      "last_observed_date": "2024-01-08",
+      "test_horizon_days": 30,
+      "sarimax_test_metrics": {
+        "mae": 997.0207204642517,
+        "rmse": 1074.6171595753258,
+        "mape": 51.429304889878416,
+        "smape": 39.21021285900171,
+        "directional_accuracy": 0.2413793103448276
+      },
+      "naive_persistence_test_metrics": {
+        "mae": 962.2222222222224,
+        "rmse": 1038.0537344258992,
+        "mape": 49.66063831258832,
+        "smape": 38.15094385450653,
+        "directional_accuracy": 0.41379310344827586
+      },
+      "better_than_naive_mae": false,
+      "checkpoint": "trained_models/sarimax_ahmedabad.joblib",
+      "training_note": "Missing calendar days were linearly interpolated only to fit SARIMAX. Reported historical prices remain observed values."
+    },
+    {
+      "market": "Hyderabad",
+      "status": "trained",
+      "n_observed": 1123,
+      "last_observed_date": "2024-01-31",
+      "test_horizon_days": 30,
+      "sarimax_test_metrics": {
+        "mae": 317.960260254208,
+        "rmse": 353.2836642177157,
+        "mape": 22.118745440279977,
+        "smape": 19.321090360054992,
+        "directional_accuracy": 0.3793103448275862
+      },
+      "naive_persistence_test_metrics": {
+        "mae": 458.3333333333333,
+        "rmse": 494.0479059092684,
+        "mape": 31.616986476743502,
+        "smape": 26.493133109713067,
+        "directional_accuracy": 0.13793103448275862
+      },
+      "better_than_naive_mae": true,
+      "checkpoint": "trained_models/sarimax_hyderabad.joblib",
+      "training_note": "Missing calendar days were linearly interpolated only to fit SARIMAX. Reported historical prices remain observed values."
+    },
+    {
+      "market": "Mumbai",
+      "status": "trained",
+      "n_observed": 1072,
+      "last_observed_date": "2024-01-31",
+      "test_horizon_days": 30,
+      "sarimax_test_metrics": {
+        "mae": 246.3862740843477,
+        "rmse": 337.9580396940037,
+        "mape": 17.102073997194605,
+        "smape": 14.35749397507083,
+        "directional_accuracy": 0.5517241379310345
+      },
+      "naive_persistence_test_metrics": {
+        "mae": 231.66666666666666,
+        "rmse": 331.4016948256803,
+        "mape": 16.278617043309207,
+        "smape": 13.61375649789033,
+        "directional_accuracy": 0.20689655172413793
+      },
+      "better_than_naive_mae": false,
+      "checkpoint": "trained_models/sarimax_mumbai.joblib",
+      "training_note": "Missing calendar days were linearly interpolated only to fit SARIMAX. Reported historical prices remain observed values."
+    }
+  ],
+  "baseline": "Naive persistence (last observed/training value repeated)"
+}

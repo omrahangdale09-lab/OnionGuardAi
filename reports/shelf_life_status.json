@@ -1,0 +1,22 @@
+{
+  "model": "XGBoostRegressor",
+  "purpose": "Remaining shelf-life estimation",
+  "status": "awaiting_validated_storage_data",
+  "message": "Storage prediction model awaiting validated experimental dataset.",
+  "required_labels": [
+    "storage_duration_days",
+    "quality_rejection_flag"
+  ],
+  "feature_schema": [
+    "initial_weight_kg",
+    "storage_days_elapsed",
+    "mean_temperature_c",
+    "mean_relative_humidity",
+    "visual_defect_probability",
+    "variety_code"
+  ],
+  "available": false,
+  "training_attempted": true,
+  "rows_found": 0,
+  "reason": "No storage-duration or quality-rejection labels exist in the supplied datasets."
+}

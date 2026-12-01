@@ -1,0 +1,69 @@
+{
+  "model": "RandomForestClassifier",
+  "task": "binary_visible_defect_on_bulbs",
+  "status": "trained",
+  "train_counts": {
+    "unhealthy": 500,
+    "healthy": 500
+  },
+  "test_counts": {
+    "unhealthy": 250,
+    "healthy": 250
+  },
+  "precision": 0.7827715355805244,
+  "recall": 0.836,
+  "f1": 0.8085106382978723,
+  "classification_report": {
+    "healthy_bulb": {
+      "precision": 0.8240343347639485,
+      "recall": 0.768,
+      "f1-score": 0.7950310559006211,
+      "support": 250.0
+    },
+    "unhealthy_bulb": {
+      "precision": 0.7827715355805244,
+      "recall": 0.836,
+      "f1-score": 0.8085106382978723,
+      "support": 250.0
+    },
+    "accuracy": 0.802,
+    "macro avg": {
+      "precision": 0.8034029351722365,
+      "recall": 0.802,
+      "f1-score": 0.8017708470992466,
+      "support": 500.0
+    },
+    "weighted avg": {
+      "precision": 0.8034029351722365,
+      "recall": 0.802,
+      "f1-score": 0.8017708470992467,
+      "support": 500.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      192,
+      58
+    ],
+    [
+      41,
+      209
+    ]
+  ],
+  "feature_importance": {
+    "mean_r": 0.10440239409997708,
+    "mean_g": 0.11473753406191856,
+    "mean_b": 0.19726235041282503,
+    "std_r": 0.1161776238194266,
+    "std_g": 0.08482714513689485,
+    "std_b": 0.07625481849070592,
+    "redness": 0.20552302750304305,
+    "brightness": 0.10081510647520878
+  },
+  "checkpoint": "trained_models/defect_rf_bulbs.joblib",
+  "notes": [
+    "Positive class is folder label 'unhealthy' on bulb images only.",
+    "No pixel-level defect annotations were supplied.",
+    "Visual unhealthy labels are not proof of internal defects."
+  ]
+}
