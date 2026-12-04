@@ -1,0 +1,12 @@
+# The deployable site is the Next.js app in frontend/.
+# Using it as the base directory also keeps Netlify from installing the
+# root requirements.txt (PyTorch/FastAPI backend), which isn't part of the site build.
+# The command installs the locked dependencies itself so the build works even
+# where dependencies haven't been pre-installed.
+[build]
+  base = "frontend"
+  command = "npm ci && npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
